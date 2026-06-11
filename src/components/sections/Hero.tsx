@@ -11,6 +11,12 @@ const services = [
   "UI/UX дизайн",
 ];
 
+const fadeUp = {
+  initial: { opacity: 0, y: 36 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
+};
+
 export function Hero() {
   return (
     <section
@@ -23,9 +29,9 @@ export function Hero() {
             <motion.span
               key={char}
               className="select-none text-[clamp(3.5rem,14vw,8.5rem)] font-bold leading-none tracking-tighter text-black"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.08, duration: 0.6 }}
+              initial={{ opacity: 0, y: 50, rotateX: -30 }}
+              animate={{ opacity: 1, y: 0, rotateX: 0 }}
+              transition={{ delay: i * 0.08, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             >
               {char}
             </motion.span>
@@ -34,18 +40,16 @@ export function Hero() {
 
         <motion.p
           className="mt-6 font-mono text-sm tracking-[0.25em] text-black uppercase sm:text-base"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
+          {...fadeUp}
+          transition={{ ...fadeUp.transition, delay: 0.35 }}
         >
           Студия веб-разработки
         </motion.p>
 
         <motion.p
           className="mt-6 max-w-2xl text-base leading-relaxed text-text-secondary sm:text-lg"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.55 }}
+          {...fadeUp}
+          transition={{ ...fadeUp.transition, delay: 0.45 }}
         >
           Проектируем и создаём цифровые продукты премиум-класса — от лендингов
           до высоконагруженных платформ на Next.js, Go и .NET.
@@ -53,9 +57,9 @@ export function Hero() {
 
         <motion.div
           className="mt-8 flex flex-wrap justify-center gap-2"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.7 }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.6 }}
         >
           {services.map((item) => (
             <span
@@ -69,9 +73,9 @@ export function Hero() {
 
         <motion.div
           className="mt-10 flex flex-wrap justify-center gap-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.85 }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.75, duration: 0.6 }}
         >
           <a
             href="#projects"
@@ -99,15 +103,15 @@ export function Hero() {
 
       <motion.div
         className="mt-16 flex flex-col items-center gap-2"
-        initial={{ opacity: 0.4 }}
+        initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
+        transition={{ delay: 1.1, duration: 0.8 }}
       >
         <span className="font-mono text-xs text-text-secondary">SCROLL</span>
         <motion.div
           className="h-10 w-px bg-black/30"
-          animate={{ scaleY: [1, 0.5, 1] }}
-          transition={{ repeat: Infinity, duration: 2 }}
+          animate={{ scaleY: [1, 0.4, 1] }}
+          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
         />
       </motion.div>
     </section>

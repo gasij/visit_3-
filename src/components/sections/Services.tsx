@@ -36,30 +36,37 @@ const services = [
 export function Services() {
   return (
     <section id="services" data-section="2" className="relative px-6 py-24">
-      <motion.div
-        className="mx-auto max-w-6xl"
-        initial={{ y: 30 }}
-        whileInView={{ y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-      >
-        <p className="font-mono text-xs tracking-widest text-accent uppercase">
+      <div className="mx-auto max-w-6xl">
+        <motion.p
+          className="font-mono text-xs tracking-widest text-accent uppercase"
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.6 }}
+        >
           Чем мы занимаемся
-        </p>
-        <h2 className="mt-4 text-4xl font-bold tracking-tight text-black sm:text-5xl lg:text-6xl">
+        </motion.p>
+        <motion.h2
+          className="mt-4 text-4xl font-bold tracking-tight text-black sm:text-5xl lg:text-6xl"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+        >
           Создаём цифровые
           <br />
           продукты под ключ
-        </h2>
+        </motion.h2>
 
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2">
           {services.map((service, i) => (
             <motion.article
               key={service.code}
               className="group border border-black bg-white p-8 transition-shadow hover:shadow-[0_12px_40px_rgba(0,71,171,0.12)]"
-              initial={{ y: 24 }}
-              whileInView={{ y: 0 }}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ delay: i * 0.08 }}
+              transition={{ duration: 0.65, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
               <span className="font-mono text-xs text-text-secondary">
                 {">"} {service.code}()
@@ -83,7 +90,7 @@ export function Services() {
             </motion.article>
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

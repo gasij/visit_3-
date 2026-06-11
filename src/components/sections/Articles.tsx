@@ -98,9 +98,10 @@ export function Articles() {
     <section data-section="5" className="relative overflow-hidden py-32">
       <motion.h2
         className="section-heading mb-16 px-6"
-        initial={{ y: 24 }}
-        whileInView={{ y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
+        initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
+        whileInView={{ opacity: 1, clipPath: "inset(0 0% 0 0)" }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       >
         Статьи
       </motion.h2>

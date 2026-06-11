@@ -13,10 +13,10 @@ function TeamCard({ member, index }: { member: (typeof team)[0]; index: number }
   return (
     <motion.div
       className="group relative cursor-hover"
-      initial={{ y: 30 }}
-      whileInView={{ y: 0 }}
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ delay: index * 0.1 }}
+      transition={{ duration: 0.65, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="relative border border-black bg-white p-6 transition-shadow duration-300 group-hover:shadow-[0_0_0_2px_#0047AB]">
         <svg
@@ -66,9 +66,10 @@ export function Team() {
     <section data-section="6" className="relative px-6 py-32">
       <motion.h2
         className="section-heading mb-20"
-        initial={{ y: 30 }}
-        whileInView={{ y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.7 }}
       >
         Команда
       </motion.h2>

@@ -143,10 +143,10 @@ export function Projects() {
     <section id="projects" data-section="3" className="relative px-6 py-32">
       <motion.h2
         className="section-heading mb-20 -ml-2"
-        initial={{ x: -40 }}
-        whileInView={{ x: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.8 }}
+        initial={{ opacity: 0, x: -60 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       >
         Проекты
       </motion.h2>
@@ -155,10 +155,10 @@ export function Projects() {
         {projects.map((p, i) => (
           <motion.div
             key={p.name}
-            initial={{ y: 40 }}
-            whileInView={{ y: 0 }}
+            initial={{ opacity: 0, y: 60 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ delay: i * 0.15, duration: 0.7 }}
+            transition={{ duration: 0.7, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
           >
             <ProjectCard project={p} />
           </motion.div>
@@ -167,9 +167,10 @@ export function Projects() {
 
       <motion.div
         className="mt-16 flex justify-center"
-        initial={{ y: 16 }}
-        whileInView={{ y: 0 }}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
       >
         <button
           data-cursor-hover

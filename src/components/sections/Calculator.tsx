@@ -55,14 +55,21 @@ export function Calculator() {
     <section data-section="7" className="relative px-6 py-32">
       <motion.h2
         className="section-heading mb-16"
-        initial={{ y: 24 }}
-        whileInView={{ y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
+        initial={{ opacity: 0, x: -40 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.7 }}
       >
         Калькулятор
       </motion.h2>
 
-      <div className="mx-auto max-w-3xl border border-black bg-white">
+      <motion.div
+        className="mx-auto max-w-3xl border border-black bg-white"
+        initial={{ opacity: 0, y: 50, scale: 0.97 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      >
         <div className="border-b border-black bg-bg p-6 font-mono text-sm">
           <span className="text-accent">const</span>{" "}
           <span className="text-black">estimate</span>{" "}
@@ -166,7 +173,7 @@ export function Calculator() {
             </p>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

@@ -89,9 +89,10 @@ export function Contact() {
     <section id="contact" data-section="8" className="relative px-6 py-32">
       <motion.h2
         className="section-heading mb-16"
-        initial={{ y: 24 }}
-        whileInView={{ y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.7 }}
       >
         Связь
       </motion.h2>
@@ -100,7 +101,13 @@ export function Contact() {
         onSubmit={handleSubmit}
         className="mx-auto mb-24 max-w-2xl space-y-6"
       >
-        <div className="group relative">
+        <motion.div
+          className="group relative"
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.55, delay: 0 }}
+        >
           <div className="absolute -inset-px border border-black opacity-30 transition-opacity group-focus-within:opacity-100 group-hover:opacity-60" />
           <input
             type="text"
@@ -111,9 +118,15 @@ export function Contact() {
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             className="relative w-full border-0 bg-white/80 px-6 py-4 font-mono text-sm text-black placeholder:text-text-secondary/50 backdrop-blur-sm outline-none"
           />
-        </div>
+        </motion.div>
 
-        <div className="group relative">
+        <motion.div
+          className="group relative"
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.55, delay: 0.12 }}
+        >
           <div className="absolute -inset-px border border-black opacity-30 transition-opacity group-focus-within:opacity-100 group-hover:opacity-60" />
           <input
             type="email"
@@ -124,9 +137,15 @@ export function Contact() {
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             className="relative w-full border-0 bg-white/80 px-6 py-4 font-mono text-sm text-black placeholder:text-text-secondary/50 backdrop-blur-sm outline-none"
           />
-        </div>
+        </motion.div>
 
-        <div className="group relative">
+        <motion.div
+          className="group relative"
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.55, delay: 0.24 }}
+        >
           <div className="absolute -inset-px border border-black opacity-30 transition-opacity group-focus-within:opacity-100 group-hover:opacity-60" />
           <textarea
             name="message"
@@ -137,7 +156,7 @@ export function Contact() {
             onChange={(e) => setForm({ ...form, message: e.target.value })}
             className="relative w-full resize-none border-0 bg-white/80 px-6 py-4 font-mono text-sm text-black placeholder:text-text-secondary/50 backdrop-blur-sm outline-none"
           />
-        </div>
+        </motion.div>
 
         {status === "success" && (
           <p className="font-mono text-sm text-accent">
@@ -150,7 +169,13 @@ export function Contact() {
           </p>
         )}
 
-        <div className="relative">
+        <motion.div
+          className="contact-submit relative"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.55, delay: 0.36 }}
+        >
           <ParticleBurst active={burst} />
           <motion.button
             type="submit"
@@ -167,7 +192,7 @@ export function Contact() {
           >
             {warming ? "ОТПРАВКА..." : "ОТПРАВИТЬ"}
           </motion.button>
-        </div>
+        </motion.div>
       </form>
 
       <footer className="border-t border-black/10 pt-16">

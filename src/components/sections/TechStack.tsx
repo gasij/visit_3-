@@ -99,17 +99,23 @@ export function TechStack() {
 
       <motion.h2
         className="section-heading mt-4 mb-6 -ml-2"
-        initial={{ x: -40 }}
-        whileInView={{ x: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
+        initial={{ opacity: 0, x: -50 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.8 }}
       >
         Стек
       </motion.h2>
 
-      <p className="mb-12 max-w-xl font-mono text-sm text-text-secondary">
+      <motion.p
+        className="mb-12 max-w-xl font-mono text-sm text-text-secondary"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.6, delay: 0.1 }}
+      >
         Инструменты, на которых мы строим продукты — от интерфейса до инфраструктуры.
-      </p>
+      </motion.p>
 
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap gap-2 border-b border-black/10 pb-4">
@@ -118,7 +124,7 @@ export function TechStack() {
               key={tab.id}
               data-cursor-hover
               onClick={() => setActiveTab(tab.id)}
-              className={`cursor-hover border px-5 py-2.5 font-mono text-sm transition-colors ${
+              className={`stack-tab cursor-hover border px-5 py-2.5 font-mono text-sm transition-colors ${
                 activeTab === tab.id
                   ? "border-black bg-black text-white"
                   : "border-black/20 bg-white text-black hover:border-black"
@@ -147,14 +153,14 @@ export function TechStack() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="stack-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {current.items.map((item, i) => (
                 <motion.article
                   key={item.name}
                   className="group border border-black bg-white p-6 text-left transition-shadow hover:shadow-[0_8px_30px_rgba(0,71,171,0.12)]"
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.05 }}
+                  transition={{ duration: 0.45, delay: i * 0.06 }}
                 >
                   <span className="font-mono text-[10px] tracking-widest text-accent uppercase">
                     {current.label}
