@@ -57,15 +57,32 @@ const socials = [
 export function Contact() {
   const [burst, setBurst] = useState(false);
   const [warming, setWarming] = useState(false);
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setWarming(true);
-    setTimeout(() => {
+    setStatus("idle");
+
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      if (!res.ok) throw new Error("submit failed");
+
       setBurst(true);
-      setWarming(false);
+      setStatus("success");
+      setForm({ name: "", email: "", message: "" });
       setTimeout(() => setBurst(false), 1000);
-    }, 600);
+    } catch {
+      setStatus("error");
+    } finally {
+      setWarming(false);
+    }
   };
 
   return (
@@ -83,33 +100,63 @@ export function Contact() {
         onSubmit={handleSubmit}
         className="mx-auto mb-24 max-w-2xl space-y-6"
       >
-        {["Имя", "Email", "Сообщение"].map((label, i) => (
-          <div key={label} className="group relative">
-            <div className="absolute -inset-px border border-black opacity-30 transition-opacity group-focus-within:opacity-100 group-hover:opacity-60" />
-            {i < 2 ? (
-              <input
-                type={i === 1 ? "email" : "text"}
-                placeholder={label}
-                required
-                className="relative w-full border-0 bg-white/80 px-6 py-4 font-mono text-sm text-black placeholder:text-text-secondary/50 placeholder:blur-[0.3px] backdrop-blur-sm outline-none"
-              />
-            ) : (
-              <textarea
-                placeholder={label}
-                rows={4}
-                required
-                className="relative w-full resize-none border-0 bg-white/80 px-6 py-4 font-mono text-sm text-black placeholder:text-text-secondary/50 placeholder:blur-[0.3px] backdrop-blur-sm outline-none"
-              />
-            )}
-          </div>
-        ))}
+        <div className="group relative">
+          <div className="absolute -inset-px border border-black opacity-30 transition-opacity group-focus-within:opacity-100 group-hover:opacity-60" />
+          <input
+            type="text"
+            name="name"
+            placeholder="Имя"
+            required
+            value={form.name}
+            onChange={(e) => setForm({ ...form, name: e.target.value })}
+            className="relative w-full border-0 bg-white/80 px-6 py-4 font-mono text-sm text-black placeholder:text-text-secondary/50 backdrop-blur-sm outline-none"
+          />
+        </div>
+
+        <div className="group relative">
+          <div className="absolute -inset-px border border-black opacity-30 transition-opacity group-focus-within:opacity-100 group-hover:opacity-60" />
+          <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            required
+            value={form.email}
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            className="relative w-full border-0 bg-white/80 px-6 py-4 font-mono text-sm text-black placeholder:text-text-secondary/50 backdrop-blur-sm outline-none"
+          />
+        </div>
+
+        <div className="group relative">
+          <div className="absolute -inset-px border border-black opacity-30 transition-opacity group-focus-within:opacity-100 group-hover:opacity-60" />
+          <textarea
+            name="message"
+            placeholder="Сообщение"
+            rows={4}
+            required
+            value={form.message}
+            onChange={(e) => setForm({ ...form, message: e.target.value })}
+            className="relative w-full resize-none border-0 bg-white/80 px-6 py-4 font-mono text-sm text-black placeholder:text-text-secondary/50 backdrop-blur-sm outline-none"
+          />
+        </div>
+
+        {status === "success" && (
+          <p className="font-mono text-sm text-accent">
+            Заявка отправлена — мы свяжемся с вами.
+          </p>
+        )}
+        {status === "error" && (
+          <p className="font-mono text-sm text-red-600">
+            Ошибка отправки. Попробуйте ещё раз.
+          </p>
+        )}
 
         <div className="relative">
           <ParticleBurst active={burst} />
           <motion.button
             type="submit"
+            disabled={warming}
             data-cursor-hover
-            className="relative w-full cursor-hover overflow-hidden border border-black bg-white py-5 font-mono text-sm tracking-[0.3em] text-black uppercase"
+            className="relative w-full cursor-hover overflow-hidden border border-black bg-white py-5 font-mono text-sm tracking-[0.3em] text-black uppercase disabled:opacity-60"
             animate={{
               backgroundColor: warming ? "#000000" : "#ffffff",
               color: warming ? "#ffffff" : "#000000",
@@ -118,7 +165,7 @@ export function Contact() {
             whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.99 }}
           >
-            ОТПРАВИТЬ
+            {warming ? "ОТПРАВКА..." : "ОТПРАВИТЬ"}
           </motion.button>
         </div>
       </form>

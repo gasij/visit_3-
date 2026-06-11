@@ -88,21 +88,31 @@ export function TechStack() {
 
   return (
     <section id="stack" data-section="4" className="relative px-6 py-32">
-      <motion.div
-        className="mx-auto max-w-6xl"
-        initial={{ y: 30 }}
+      <motion.p
+        className="font-mono text-xs tracking-widest text-accent uppercase"
+        initial={{ y: 16 }}
         whileInView={{ y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: 0.3 }}
       >
-        <p className="font-mono text-xs tracking-widest text-accent uppercase">
-          Технологии
-        </p>
-        <h2 className="section-heading mt-4">Стек</h2>
-        <p className="mt-4 max-w-xl font-mono text-sm text-text-secondary">
-          Инструменты, на которых мы строим продукты — от интерфейса до инфраструктуры.
-        </p>
+        Технологии
+      </motion.p>
 
-        <div className="mt-12 flex flex-wrap gap-2 border-b border-black/10 pb-4">
+      <motion.h2
+        className="section-heading mt-4 mb-6 -ml-2"
+        initial={{ x: -40 }}
+        whileInView={{ x: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.8 }}
+      >
+        Стек
+      </motion.h2>
+
+      <p className="mb-12 max-w-xl font-mono text-sm text-text-secondary">
+        Инструменты, на которых мы строим продукты — от интерфейса до инфраструктуры.
+      </p>
+
+      <div className="mx-auto max-w-6xl">
+        <div className="flex flex-wrap gap-2 border-b border-black/10 pb-4">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -141,7 +151,7 @@ export function TechStack() {
               {current.items.map((item, i) => (
                 <motion.article
                   key={item.name}
-                  className="group border border-black bg-white p-6 transition-shadow hover:shadow-[0_8px_30px_rgba(0,71,171,0.12)]"
+                  className="group border border-black bg-white p-6 text-left transition-shadow hover:shadow-[0_8px_30px_rgba(0,71,171,0.12)]"
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
@@ -160,7 +170,7 @@ export function TechStack() {
             </div>
           </motion.div>
         </AnimatePresence>
-      </motion.div>
+      </div>
     </section>
   );
 }

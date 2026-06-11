@@ -6,9 +6,15 @@
     "dev": "next dev --webpack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "crm:up": "docker compose up -d",
+    "crm:down": "docker compose down",
+    "crm:logs": "docker compose logs -f directus",
+    "crm:schema": "node scripts/setup-crm-schema.mjs",
+    "crm:setup": "docker compose up -d && node scripts/setup-crm-schema.mjs"
   },
   "dependencies": {
+    "@directus/sdk": "^20.3.0",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "framer-motion": "^12.40.0",

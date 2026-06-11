@@ -2,7 +2,6 @@
 
 import { CustomCursor } from "@/components/effects/CustomCursor";
 import { GrainOverlay } from "@/components/effects/GrainOverlay";
-import { ParticleNetwork } from "@/components/effects/ParticleNetwork";
 import { ScrollNoiseTransition } from "@/components/effects/ScrollNoiseTransition";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Hero } from "@/components/sections/Hero";
@@ -18,7 +17,6 @@ export default function Home() {
   return (
     <SmoothScroll>
       <CustomCursor />
-      <ParticleNetwork />
       <GrainOverlay />
       <ScrollNoiseTransition />
 

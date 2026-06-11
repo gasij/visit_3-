@@ -187,3 +187,21 @@ body {
   will-change: transform;
   transform: translateZ(0);
 }
+
+@keyframes articles-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.articles-marquee {
+  animation: articles-marquee 45s linear infinite;
+  will-change: transform;
+}
+
+.articles-marquee--paused {
+  animation-play-state: paused;
+}

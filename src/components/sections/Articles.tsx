@@ -1,17 +1,19 @@
 "use client";
 
-import { motion, useMotionValue, useTransform } from "framer-motion";
-import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { useState } from "react";
 
 const articles = [
   {
     title: "AI-first студия",
-    excerpt: "Как мы интегрируем LLM в каждый этап разработки — от проектирования до деплоя.",
+    excerpt:
+      "Как мы интегрируем LLM в каждый этап разработки — от проектирования до деплоя.",
     date: "Май 2026",
   },
   {
     title: "Стек 2026",
-    excerpt: "Next.js 16, R3F, edge-функции и почему это новый стандарт премиум-разработки.",
+    excerpt:
+      "Next.js 16, R3F, edge-функции и почему это новый стандарт премиум-разработки.",
     date: "Апр 2026",
   },
   {
@@ -26,14 +28,28 @@ const articles = [
   },
 ];
 
-function ArticleCard({ article }: { article: (typeof articles)[0] }) {
+function ArticleCard({
+  article,
+  onHoverStart,
+  onHoverEnd,
+}: {
+  article: (typeof articles)[0];
+  onHoverStart: () => void;
+  onHoverEnd: () => void;
+}) {
   const [hovered, setHovered] = useState(false);
 
   return (
     <motion.article
       className="relative w-[320px] shrink-0 cursor-hover overflow-hidden border border-black bg-white p-8"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onMouseEnter={() => {
+        setHovered(true);
+        onHoverStart();
+      }}
+      onMouseLeave={() => {
+        setHovered(false);
+        onHoverEnd();
+      }}
       whileHover={{ y: -4 }}
       transition={{ type: "spring", stiffness: 300 }}
     >
@@ -60,17 +76,23 @@ function ArticleCard({ article }: { article: (typeof articles)[0] }) {
 }
 
 export function Articles() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const mouseX = useMotionValue(0);
-  const x = useTransform(mouseX, [0, 1], ["5%", "-35%"]);
+  const [paused, setPaused] = useState(false);
+  const [hoverCount, setHoverCount] = useState(0);
 
-  const handleMove = (e: React.MouseEvent) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width);
+  const handleHoverStart = () => {
+    setHoverCount((c) => c + 1);
+    setPaused(true);
   };
 
-  const doubled = [...articles, ...articles];
+  const handleHoverEnd = () => {
+    setHoverCount((c) => {
+      const next = Math.max(0, c - 1);
+      if (next === 0) setPaused(false);
+      return next;
+    });
+  };
+
+  const looped = [...articles, ...articles];
 
   return (
     <section data-section="5" className="relative overflow-hidden py-32">
@@ -83,16 +105,19 @@ export function Articles() {
         Статьи
       </motion.h2>
 
-      <div
-        ref={containerRef}
-        className="relative"
-        onMouseMove={handleMove}
-      >
-        <motion.div className="flex gap-6 px-6" style={{ x }}>
-          {doubled.map((article, i) => (
-            <ArticleCard key={`${article.title}-${i}`} article={article} />
+      <div className="relative overflow-hidden">
+        <div
+          className={`articles-marquee flex w-max gap-6 px-6 ${paused ? "articles-marquee--paused" : ""}`}
+        >
+          {looped.map((article, i) => (
+            <ArticleCard
+              key={`${article.title}-${i}`}
+              article={article}
+              onHoverStart={handleHoverStart}
+              onHoverEnd={handleHoverEnd}
+            />
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
