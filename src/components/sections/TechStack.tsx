@@ -1,5 +1,15 @@
 "use client";
 
+import {
+  fadeUp,
+  flyIn,
+  popIn,
+  revealHeading,
+  scaleIn,
+  slideLeft,
+  staggerContainer,
+  viewport,
+} from "@/lib/motion";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
@@ -89,91 +99,114 @@ export function TechStack() {
   return (
     <section id="stack" data-section="4" className="relative px-6 py-32">
       <motion.p
-        className="font-mono text-xs tracking-widest text-accent uppercase"
-        initial={{ y: 16 }}
-        whileInView={{ y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
+        className="font-mono text-sm tracking-widest text-accent uppercase"
+        variants={slideLeft}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
       >
         Технологии
       </motion.p>
 
       <motion.h2
         className="section-heading mt-4 mb-6 -ml-2"
-        initial={{ opacity: 0, x: -50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.8 }}
+        variants={revealHeading}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
       >
         Стек
       </motion.h2>
 
       <motion.p
-        className="mb-12 max-w-xl font-mono text-sm text-text-secondary"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
+        className="mb-12 max-w-xl font-mono text-base text-text-secondary"
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
       >
         Инструменты, на которых мы строим продукты — от интерфейса до инфраструктуры.
       </motion.p>
 
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-wrap gap-2 border-b border-black/10 pb-4">
-          {tabs.map((tab) => (
-            <button
+        <motion.div
+          className="flex flex-wrap gap-2 border-b border-black/10 pb-4"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
+          {tabs.map((tab, i) => (
+            <motion.button
               key={tab.id}
               data-cursor-hover
               onClick={() => setActiveTab(tab.id)}
-              className={`stack-tab cursor-hover border px-5 py-2.5 font-mono text-sm transition-colors ${
+              variants={popIn}
+              custom={i}
+              whileHover={{ y: -3, scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              className={`stack-tab cursor-hover border px-5 py-3 font-mono text-base transition-colors ${
                 activeTab === tab.id
                   ? "border-black bg-black text-white"
                   : "border-black/20 bg-white text-black hover:border-black"
               }`}
             >
               {tab.label}
-            </button>
+            </motion.button>
           ))}
-        </div>
+        </motion.div>
 
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
+            initial={{ opacity: 0, y: 40, rotateX: -8 }}
+            animate={{ opacity: 1, y: 0, rotateX: 0 }}
+            exit={{ opacity: 0, y: -30, rotateX: 8 }}
+            transition={{ type: "spring", stiffness: 80, damping: 18 }}
             className="mt-10"
+            style={{ transformPerspective: 800 }}
           >
-            <div className="mb-8 border-l-2 border-accent pl-6">
-              <h3 className="text-2xl font-bold text-black sm:text-3xl">
+            <motion.div
+              className="mb-8 border-l-2 border-accent pl-6"
+              variants={flyIn}
+              initial="hidden"
+              animate="visible"
+            >
+              <h3 className="text-3xl font-bold text-black sm:text-4xl">
                 {current.title}
               </h3>
-              <p className="mt-2 font-mono text-sm text-text-secondary">
+              <p className="mt-2 font-mono text-base text-text-secondary">
                 {current.description}
               </p>
-            </div>
+            </motion.div>
 
-            <div className="stack-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <motion.div
+              className="stack-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+              variants={staggerContainer}
+              initial="hidden"
+              animate="visible"
+            >
               {current.items.map((item, i) => (
                 <motion.article
                   key={item.name}
+                  variants={scaleIn}
+                  custom={i}
+                  whileHover={{ y: -6, scale: 1.03, rotate: i % 2 === 0 ? 1 : -1 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   className="group border border-black bg-white p-6 text-left transition-shadow hover:shadow-[0_8px_30px_rgba(0,71,171,0.12)]"
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.45, delay: i * 0.06 }}
                 >
-                  <span className="font-mono text-[10px] tracking-widest text-accent uppercase">
+                  <span className="font-mono text-sm tracking-widest text-accent uppercase">
                     {current.label}
                   </span>
-                  <h4 className="mt-2 text-xl font-bold text-black group-hover:text-accent">
+                  <h4 className="mt-2 text-2xl font-bold text-black group-hover:text-accent">
                     {item.name}
                   </h4>
-                  <p className="mt-2 font-mono text-xs leading-relaxed text-text-secondary">
+                  <p className="mt-2 font-mono text-sm leading-relaxed text-text-secondary">
                     {item.desc}
                   </p>
                 </motion.article>
               ))}
-            </div>
+            </motion.div>
           </motion.div>
         </AnimatePresence>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { flyIn, revealHeading, viewport } from "@/lib/motion";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
@@ -41,7 +42,7 @@ function ArticleCard({
 
   return (
     <motion.article
-      className="relative w-[320px] shrink-0 cursor-hover overflow-hidden border border-black bg-white p-8"
+      className="relative w-[360px] shrink-0 cursor-hover overflow-hidden border border-black bg-white p-8"
       onMouseEnter={() => {
         setHovered(true);
         onHoverStart();
@@ -50,12 +51,12 @@ function ArticleCard({
         setHovered(false);
         onHoverEnd();
       }}
-      whileHover={{ y: -4 }}
-      transition={{ type: "spring", stiffness: 300 }}
+      whileHover={{ y: -8, scale: 1.02, rotate: 1 }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
     >
-      <span className="font-mono text-xs text-text-secondary">{article.date}</span>
+      <span className="font-mono text-sm text-text-secondary">{article.date}</span>
       <motion.h3
-        className="mt-4 text-2xl font-bold text-black"
+        className="mt-4 text-3xl font-bold text-black"
         animate={{ x: hovered ? 8 : 0 }}
         transition={{ duration: 0.3 }}
       >
@@ -67,7 +68,7 @@ function ArticleCard({
         animate={{ clipPath: hovered ? "inset(0% 0 0 0)" : "inset(100% 0 0 0)" }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
-        <p className="font-mono text-sm leading-relaxed text-white">
+        <p className="font-mono text-base leading-relaxed text-white">
           {article.excerpt}
         </p>
       </motion.div>
@@ -98,15 +99,21 @@ export function Articles() {
     <section data-section="5" className="relative overflow-hidden py-32">
       <motion.h2
         className="section-heading mb-16 px-6"
-        initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
-        whileInView={{ opacity: 1, clipPath: "inset(0 0% 0 0)" }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        variants={revealHeading}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
       >
         Статьи
       </motion.h2>
 
-      <div className="relative overflow-hidden">
+      <motion.div
+        className="relative overflow-hidden"
+        variants={flyIn}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
+      >
         <div
           className={`articles-marquee flex w-max gap-6 px-6 ${paused ? "articles-marquee--paused" : ""}`}
         >
@@ -119,7 +126,7 @@ export function Articles() {
             />
           ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

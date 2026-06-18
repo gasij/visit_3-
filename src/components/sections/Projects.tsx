@@ -1,31 +1,68 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { alternateFly, flyIn, revealHeading, staggerContainer, viewport } from "@/lib/motion";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
+import { ProjectModal } from "./ProjectModal";
+import {
+  featuredProjects,
+  moreProjects,
+  type Project,
+} from "./projects-data";
 
-const projects = [
-  {
-    name: "GOStat",
-    description:
-      "Высоконагруженная аналитическая платформа на Go с real-time метриками и распределённой архитектурой.",
-    tags: ["Golang", "TypeScript", "Gin"],
-    icon: (
-      <div className="font-mono text-xs leading-tight text-black">
-        <span className="text-text-secondary">{">"}</span> go run main.go
-        <br />
-        <span className="text-accent">✓</span> server:8080
+function ProjectCardIcon({ project }: { project: Project }) {
+  if (project.iconType === "terminal") {
+    return (
+      <div className="mb-6 rounded border border-black/10 bg-bg p-4">
+        <div className="font-mono text-sm leading-tight text-black">
+          <span className="text-text-secondary">{">"}</span> go run main.go
+          <br />
+          <span className="text-accent">✓</span> server:8080
+        </div>
       </div>
-    ),
-  },
-  {
-    name: "Kana Master",
-    description:
-      "Мобильное приложение для изучения японской письменности с адаптивным AI-репетитором.",
-    tags: ["ReactNative", "iOS"],
-    kana: ["カ", "ナ", "あ", "い", "ウ", "エ"],
-    japanese: true,
-  },
-];
+    );
+  }
+
+  if (project.japanese) {
+    return (
+      <div className="mb-6 text-4xl font-bold tracking-widest text-black">仮名</div>
+    );
+  }
+
+  if (project.accent) {
+    return (
+      <div className="mb-6 inline-block border border-black/10 bg-bg px-4 py-3 font-mono text-2xl font-bold tracking-widest text-accent">
+        {project.accent}
+      </div>
+    );
+  }
+
+  if (project.iconType === "code") {
+    return (
+      <div className="mb-6 rounded border border-black/10 bg-bg p-4 font-mono text-sm text-black">
+        <span className="text-accent">{"{ }"}</span> api/v1
+      </div>
+    );
+  }
+
+  if (project.iconType === "shop") {
+    return (
+      <div className="mb-6 rounded border border-black/10 bg-bg p-4 font-mono text-sm text-black">
+        cart.items <span className="text-accent">= 12</span>
+      </div>
+    );
+  }
+
+  if (project.iconType === "data") {
+    return (
+      <div className="mb-6 rounded border border-black/10 bg-bg p-4 font-mono text-sm text-black">
+        metrics <span className="text-accent">↑ 24%</span>
+      </div>
+    );
+  }
+
+  return null;
+}
 
 function TiltCard({
   children,
@@ -37,8 +74,14 @@ function TiltCard({
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [8, -8]), { stiffness: 300, damping: 30 });
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-8, 8]), { stiffness: 300, damping: 30 });
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [8, -8]), {
+    stiffness: 300,
+    damping: 30,
+  });
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-8, 8]), {
+    stiffness: 300,
+    damping: 30,
+  });
 
   const handleMove = (e: React.MouseEvent) => {
     if (!ref.current) return;
@@ -50,7 +93,7 @@ function TiltCard({
   return (
     <motion.div
       ref={ref}
-      className={`gpu cursor-hover ${className}`}
+      className={`gpu ${className}`}
       style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
       onMouseMove={handleMove}
       onMouseLeave={() => {
@@ -63,42 +106,44 @@ function TiltCard({
   );
 }
 
-function ProjectCard({ project }: { project: (typeof projects)[0] }) {
+function ProjectCard({
+  project,
+  onOpen,
+}: {
+  project: Project;
+  onOpen: () => void;
+}) {
   const [hovered, setHovered] = useState(false);
 
   return (
-    <TiltCard>
-      <motion.article
-        className="relative overflow-hidden border border-black bg-white p-8 transition-shadow duration-300"
+    <TiltCard className="cursor-hover">
+      <motion.button
+        type="button"
+        data-cursor-hover
+        onClick={onOpen}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
+        className="relative w-full overflow-hidden border border-black bg-white p-8 text-left transition-shadow duration-300"
         animate={{
           boxShadow: hovered
             ? "0 20px 60px rgba(0, 71, 171, 0.25), 0 0 0 1px rgba(0,71,171,0.1)"
             : "0 4px 20px rgba(0,0,0,0.04)",
         }}
+        whileTap={{ scale: 0.98 }}
       >
         <div className="flex items-start justify-between gap-6">
-          <div>
-            {project.icon && (
-              <div className="mb-6 rounded border border-black/10 bg-bg p-4">
-                {project.icon}
-              </div>
-            )}
-            {project.japanese && (
-              <div className="mb-6 text-4xl font-bold tracking-widest text-black">
-                仮名
-              </div>
-            )}
-            <h3 className="text-3xl font-bold tracking-tight text-black">
+          <div className="min-w-0 flex-1">
+            <ProjectCardIcon project={project} />
+            <h3 className="text-3xl font-bold tracking-tight text-black sm:text-4xl">
               {project.name}
             </h3>
+            <p className="mt-2 font-mono text-sm text-text-secondary">{project.year}</p>
           </div>
-          <div className="flex flex-wrap justify-end gap-2">
+          <div className="flex shrink-0 flex-wrap justify-end gap-2">
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="border border-black px-3 py-1 font-mono text-xs text-black"
+                className="border border-black px-3 py-1.5 font-mono text-sm text-black"
               >
                 {tag}
               </span>
@@ -131,59 +176,96 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
           animate={{ y: hovered ? "0%" : "100%" }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
         >
-          <p className="font-mono text-sm text-white">{project.description}</p>
+          <p className="line-clamp-2 font-mono text-base text-white">{project.description}</p>
+          <p className="mt-2 font-mono text-sm text-white/60">Нажмите, чтобы открыть →</p>
         </motion.div>
-      </motion.article>
+      </motion.button>
     </TiltCard>
   );
 }
 
 export function Projects() {
+  const [selected, setSelected] = useState<Project | null>(null);
+  const [showMore, setShowMore] = useState(false);
+
   return (
     <section id="projects" data-section="3" className="relative px-6 py-32">
       <motion.h2
         className="section-heading mb-20 -ml-2"
-        initial={{ opacity: 0, x: -60 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        variants={revealHeading}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
       >
         Проекты
       </motion.h2>
 
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-2">
-        {projects.map((p, i) => (
-          <motion.div
-            key={p.name}
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <ProjectCard project={p} />
+      <motion.div
+        className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-2"
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
+      >
+        {featuredProjects.map((p, i) => (
+          <motion.div key={p.name} variants={alternateFly(i)}>
+            <ProjectCard project={p} onOpen={() => setSelected(p)} />
           </motion.div>
         ))}
-      </div>
+      </motion.div>
+
+      <AnimatePresence>
+        {showMore && (
+          <motion.div
+            className="mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-2"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {moreProjects.map((p, i) => (
+              <motion.div
+                key={p.name}
+                initial={{ opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 30 }}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
+              >
+                <ProjectCard project={p} onOpen={() => setSelected(p)} />
+              </motion.div>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <motion.div
         className="mt-16 flex justify-center"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.5 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
+        variants={flyIn}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
       >
-        <button
+        <motion.button
+          type="button"
           data-cursor-hover
-          className="group relative cursor-hover overflow-hidden border border-black bg-white px-10 py-4 font-mono text-sm tracking-widest text-black uppercase transition-colors hover:bg-black hover:text-white"
+          onClick={() => setShowMore((v) => !v)}
+          className="group relative cursor-hover overflow-hidden border border-black bg-white px-10 py-4 font-mono text-base tracking-widest text-black uppercase transition-colors hover:bg-black hover:text-white"
+          whileHover={{ scale: 1.05, y: -4 }}
+          whileTap={{ scale: 0.97 }}
+          transition={{ type: "spring", stiffness: 400, damping: 20 }}
         >
-          <span className="relative z-10">Остальные проекты</span>
+          <span className="relative z-10">
+            {showMore ? "Свернуть" : `Остальные проекты (${moreProjects.length})`}
+          </span>
           <motion.span
             className="absolute inset-0 bg-gradient-to-r from-accent to-accent-electric opacity-0"
             whileHover={{ opacity: 0.15, x: ["-100%", "100%"] }}
             transition={{ duration: 0.6 }}
           />
-        </button>
+        </motion.button>
       </motion.div>
+
+      <ProjectModal project={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }

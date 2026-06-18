@@ -1,5 +1,13 @@
 "use client";
 
+import {
+  fadeUp,
+  flyIn,
+  revealHeading,
+  scaleIn,
+  staggerContainer,
+  viewport,
+} from "@/lib/motion";
 import { motion, useSpring, useTransform } from "framer-motion";
 import { useEffect, useState } from "react";
 
@@ -30,7 +38,7 @@ function AnimatedPrice({ value }: { value: number }) {
   }, [value, spring, display]);
 
   return (
-    <span className="text-[clamp(2.5rem,8vw,5rem)] font-bold tracking-tight text-black drop-shadow-[0_0_30px_rgba(0,0,0,0.15)]">
+    <span className="text-[clamp(2.75rem,9vw,5.5rem)] font-bold tracking-tight text-black drop-shadow-[0_0_30px_rgba(0,0,0,0.15)]">
       {text}
     </span>
   );
@@ -55,22 +63,28 @@ export function Calculator() {
     <section data-section="7" className="relative px-6 py-32">
       <motion.h2
         className="section-heading mb-16"
-        initial={{ opacity: 0, x: -40 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.7 }}
+        variants={revealHeading}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
       >
         Калькулятор
       </motion.h2>
 
       <motion.div
         className="mx-auto max-w-3xl border border-black bg-white"
-        initial={{ opacity: 0, y: 50, scale: 0.97 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        variants={flyIn}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
       >
-        <div className="border-b border-black bg-bg p-6 font-mono text-sm">
+        <motion.div
+          className="border-b border-black bg-bg p-6 font-mono text-base"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
           <span className="text-accent">const</span>{" "}
           <span className="text-black">estimate</span>{" "}
           <span className="text-text-secondary">=</span>{" "}
@@ -91,33 +105,41 @@ export function Calculator() {
           </span>
           <br />
           <span className="text-text-secondary">{"})"}</span>
-        </div>
+        </motion.div>
 
-        <div className="space-y-10 p-8">
-          <div>
-            <label className="mb-4 block font-mono text-xs tracking-widest text-text-secondary uppercase">
+        <motion.div
+          className="space-y-10 p-8"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
+          <motion.div variants={scaleIn}>
+            <label className="mb-4 block font-mono text-sm tracking-widest text-text-secondary uppercase">
               Шаг 1 — Тип проекта
             </label>
             <div className="flex flex-wrap gap-2">
               {projectTypes.map((type) => (
-                <button
+                <motion.button
                   key={type.id}
                   data-cursor-hover
                   onClick={() => setProjectType(type)}
-                  className={`cursor-hover border px-4 py-2 font-mono text-sm transition-colors ${
+                  whileHover={{ y: -3, scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`cursor-hover border px-5 py-2.5 font-mono text-base transition-colors ${
                     projectType.id === type.id
                       ? "border-accent bg-accent text-white"
                       : "border-black bg-white text-black hover:bg-black hover:text-white"
                   }`}
                 >
                   {type.label}
-                </button>
+                </motion.button>
               ))}
             </div>
-          </div>
+          </motion.div>
 
-          <div>
-            <label className="mb-4 block font-mono text-xs tracking-widest text-text-secondary uppercase">
+          <motion.div variants={scaleIn}>
+            <label className="mb-4 block font-mono text-sm tracking-widest text-text-secondary uppercase">
               Шаг 2 — Страниц / Разделов: {pages}
             </label>
             <div className="relative">
@@ -134,45 +156,50 @@ export function Calculator() {
                 className="slider-track relative z-10"
               />
             </div>
-          </div>
+          </motion.div>
 
-          <div>
-            <label className="mb-4 block font-mono text-xs tracking-widest text-text-secondary uppercase">
+          <motion.div variants={scaleIn}>
+            <label className="mb-4 block font-mono text-sm tracking-widest text-text-secondary uppercase">
               Шаг 3 — Дизайн
             </label>
             <div className="flex flex-wrap gap-2">
               {designTiers.map((tier) => (
-                <button
+                <motion.button
                   key={tier.id}
                   data-cursor-hover
                   onClick={() => setDesign(tier)}
-                  className={`cursor-hover border px-4 py-2 font-mono text-sm transition-colors ${
+                  whileHover={{ y: -3, scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`cursor-hover border px-5 py-2.5 font-mono text-base transition-colors ${
                     design.id === tier.id
                       ? "border-accent bg-accent text-white"
                       : "border-black bg-white text-black hover:bg-black hover:text-white"
                   }`}
                 >
                   {tier.label}
-                </button>
+                </motion.button>
               ))}
             </div>
-          </div>
+          </motion.div>
 
-          <div className="border-t border-black pt-10 text-center">
-            <p className="mb-4 font-mono text-xs tracking-widest text-text-secondary uppercase">
+          <motion.div
+            className="border-t border-black pt-10 text-center"
+            variants={flyIn}
+          >
+            <p className="mb-4 font-mono text-sm tracking-widest text-text-secondary uppercase">
               Ориентировочная стоимость
             </p>
             <div className="flex items-baseline justify-center gap-4">
               <AnimatedPrice value={minPrice} />
-              <span className="text-2xl text-text-secondary">—</span>
+              <span className="text-3xl text-text-secondary">—</span>
               <AnimatedPrice value={maxPrice} />
-              <span className="text-2xl font-bold text-black">₽</span>
+              <span className="text-3xl font-bold text-black">₽</span>
             </div>
-            <p className="mt-2 font-mono text-xs text-text-secondary">
+            <p className="mt-2 font-mono text-sm text-text-secondary">
               средняя: {midPrice.toLocaleString("ru-RU")} ₽
             </p>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </motion.div>
     </section>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { alternateFly, revealHeading, slideLeft, staggerContainer, viewport } from "@/lib/motion";
 import { motion } from "framer-motion";
 
 const services = [
@@ -38,50 +39,56 @@ export function Services() {
     <section id="services" data-section="2" className="relative px-6 py-24">
       <div className="mx-auto max-w-6xl">
         <motion.p
-          className="font-mono text-xs tracking-widest text-accent uppercase"
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.6 }}
+          className="font-mono text-sm tracking-widest text-accent uppercase"
+          variants={slideLeft}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
         >
           Чем мы занимаемся
         </motion.p>
+
         <motion.h2
-          className="mt-4 text-4xl font-bold tracking-tight text-black sm:text-5xl lg:text-6xl"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
+          className="mt-4 text-5xl font-bold tracking-tight text-black sm:text-6xl lg:text-7xl"
+          variants={revealHeading}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
         >
           Создаём цифровые
           <br />
           продукты под ключ
         </motion.h2>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <motion.div
+          className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
           {services.map((service, i) => (
             <motion.article
               key={service.code}
+              variants={alternateFly(i)}
+              whileHover={{ y: -8, scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 300, damping: 22 }}
               className="group border border-black bg-white p-8 transition-shadow hover:shadow-[0_12px_40px_rgba(0,71,171,0.12)]"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.65, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="font-mono text-xs text-text-secondary">
+              <span className="font-mono text-sm text-text-secondary">
                 {">"} {service.code}()
               </span>
-              <h3 className="mt-4 text-2xl font-bold text-black">
+              <h3 className="mt-4 text-3xl font-bold text-black">
                 {service.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+              <p className="mt-3 text-base leading-relaxed text-text-secondary">
                 {service.description}
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {service.stack.map((tag) => (
                   <span
                     key={tag}
-                    className="border border-black/15 px-2 py-1 font-mono text-[11px] text-black"
+                    className="border border-black/15 px-2.5 py-1.5 font-mono text-sm text-black"
                   >
                     {tag}
                   </span>
@@ -89,7 +96,7 @@ export function Services() {
               </div>
             </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

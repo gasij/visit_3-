@@ -1,5 +1,12 @@
 "use client";
 
+import {
+  alternateFly,
+  popIn,
+  revealHeading,
+  staggerContainer,
+  viewport,
+} from "@/lib/motion";
 import { motion } from "framer-motion";
 
 const team = [
@@ -13,10 +20,9 @@ function TeamCard({ member, index }: { member: (typeof team)[0]; index: number }
   return (
     <motion.div
       className="group relative cursor-hover"
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.65, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      variants={alternateFly(index)}
+      whileHover={{ y: -12, scale: 1.03, rotate: index % 2 === 0 ? 2 : -2 }}
+      transition={{ type: "spring", stiffness: 260, damping: 18 }}
     >
       <div className="relative border border-black bg-white p-6 transition-shadow duration-300 group-hover:shadow-[0_0_0_2px_#0047AB]">
         <svg
@@ -38,20 +44,23 @@ function TeamCard({ member, index }: { member: (typeof team)[0]; index: number }
           />
         </svg>
 
-        <div className="relative mx-auto mb-6 flex h-32 w-32 items-center justify-center overflow-hidden bg-gradient-to-br from-gray-200 to-gray-400 grayscale">
+        <motion.div
+          className="relative mx-auto mb-6 flex h-32 w-32 items-center justify-center overflow-hidden bg-gradient-to-br from-gray-200 to-gray-400 grayscale"
+          variants={popIn}
+        >
           <span className="text-4xl font-bold text-white">{member.initials}</span>
-        </div>
+        </motion.div>
 
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-bold text-black">{member.name}</h3>
-            <p className="mt-1 font-mono text-xs text-text-secondary">
+            <h3 className="text-xl font-bold text-black">{member.name}</h3>
+            <p className="mt-1 font-mono text-sm text-text-secondary">
               {member.role}
             </p>
           </div>
           <div className="flex items-center gap-2">
             <span className="online-pulse h-2 w-2 rounded-full bg-black" />
-            <span className="font-mono text-[10px] text-text-secondary">
+            <span className="font-mono text-sm text-text-secondary">
               В сети
             </span>
           </div>
@@ -66,19 +75,25 @@ export function Team() {
     <section data-section="6" className="relative px-6 py-32">
       <motion.h2
         className="section-heading mb-20"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.7 }}
+        variants={revealHeading}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
       >
         Команда
       </motion.h2>
 
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <motion.div
+        className="mx-auto grid max-w-6xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4"
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
+      >
         {team.map((member, i) => (
           <TeamCard key={member.name} member={member} index={i} />
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }

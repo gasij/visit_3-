@@ -1,5 +1,13 @@
 "use client";
 
+import {
+  alternateSlide,
+  fadeUp,
+  flyIn,
+  revealHeading,
+  staggerContainer,
+  viewport,
+} from "@/lib/motion";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
@@ -54,6 +62,8 @@ const socials = [
   },
 ];
 
+const formFields = ["name", "email", "message"] as const;
+
 export function Contact() {
   const [burst, setBurst] = useState(false);
   const [warming, setWarming] = useState(false);
@@ -89,138 +99,132 @@ export function Contact() {
     <section id="contact" data-section="8" className="relative px-6 py-32">
       <motion.h2
         className="section-heading mb-16"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.7 }}
+        variants={revealHeading}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
       >
         Связь
       </motion.h2>
 
-      <form
+      <motion.form
         onSubmit={handleSubmit}
         className="mx-auto mb-24 max-w-2xl space-y-6"
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
       >
-        <motion.div
-          className="group relative"
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.55, delay: 0 }}
-        >
-          <div className="absolute -inset-px border border-black opacity-30 transition-opacity group-focus-within:opacity-100 group-hover:opacity-60" />
-          <input
-            type="text"
-            name="name"
-            placeholder="Имя"
-            required
-            value={form.name}
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className="relative w-full border-0 bg-white/80 px-6 py-4 font-mono text-sm text-black placeholder:text-text-secondary/50 backdrop-blur-sm outline-none"
-          />
-        </motion.div>
-
-        <motion.div
-          className="group relative"
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.55, delay: 0.12 }}
-        >
-          <div className="absolute -inset-px border border-black opacity-30 transition-opacity group-focus-within:opacity-100 group-hover:opacity-60" />
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            required
-            value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
-            className="relative w-full border-0 bg-white/80 px-6 py-4 font-mono text-sm text-black placeholder:text-text-secondary/50 backdrop-blur-sm outline-none"
-          />
-        </motion.div>
-
-        <motion.div
-          className="group relative"
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.55, delay: 0.24 }}
-        >
-          <div className="absolute -inset-px border border-black opacity-30 transition-opacity group-focus-within:opacity-100 group-hover:opacity-60" />
-          <textarea
-            name="message"
-            placeholder="Сообщение"
-            rows={4}
-            required
-            value={form.message}
-            onChange={(e) => setForm({ ...form, message: e.target.value })}
-            className="relative w-full resize-none border-0 bg-white/80 px-6 py-4 font-mono text-sm text-black placeholder:text-text-secondary/50 backdrop-blur-sm outline-none"
-          />
-        </motion.div>
+        {formFields.map((field, i) => (
+          <motion.div
+            key={field}
+            className="group relative"
+            variants={alternateSlide(i)}
+          >
+            <div className="absolute -inset-px border border-black opacity-30 transition-opacity group-focus-within:opacity-100 group-hover:opacity-60" />
+            {field === "message" ? (
+              <textarea
+                name="message"
+                placeholder="Сообщение"
+                rows={4}
+                required
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                className="relative w-full resize-none border-0 bg-white/80 px-6 py-4 font-mono text-base text-black placeholder:text-text-secondary/50 backdrop-blur-sm outline-none"
+              />
+            ) : (
+              <input
+                type={field === "email" ? "email" : "text"}
+                name={field}
+                placeholder={field === "name" ? "Имя" : "Email"}
+                required
+                value={form[field]}
+                onChange={(e) => setForm({ ...form, [field]: e.target.value })}
+                className="relative w-full border-0 bg-white/80 px-6 py-4 font-mono text-base text-black placeholder:text-text-secondary/50 backdrop-blur-sm outline-none"
+              />
+            )}
+          </motion.div>
+        ))}
 
         {status === "success" && (
-          <p className="font-mono text-sm text-accent">
+          <motion.p
+            className="font-mono text-base text-accent"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
             Заявка отправлена — мы свяжемся с вами.
-          </p>
+          </motion.p>
         )}
         {status === "error" && (
-          <p className="font-mono text-sm text-red-600">
+          <motion.p
+            className="font-mono text-base text-red-600"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
             Ошибка отправки. Попробуйте ещё раз.
-          </p>
+          </motion.p>
         )}
 
-        <motion.div
-          className="contact-submit relative"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.55, delay: 0.36 }}
-        >
+        <motion.div className="contact-submit relative" variants={flyIn}>
           <ParticleBurst active={burst} />
           <motion.button
             type="submit"
             disabled={warming}
             data-cursor-hover
-            className="relative w-full cursor-hover overflow-hidden border border-black bg-white py-5 font-mono text-sm tracking-[0.3em] text-black uppercase disabled:opacity-60"
+            className="relative w-full cursor-hover overflow-hidden border border-black bg-white py-5 font-mono text-base tracking-[0.3em] text-black uppercase disabled:opacity-60"
             animate={{
               backgroundColor: warming ? "#000000" : "#ffffff",
               color: warming ? "#ffffff" : "#000000",
             }}
             transition={{ duration: 0.5 }}
-            whileHover={{ scale: 1.01 }}
-            whileTap={{ scale: 0.99 }}
+            whileHover={{ scale: 1.02, y: -3 }}
+            whileTap={{ scale: 0.98 }}
           >
             {warming ? "ОТПРАВКА..." : "ОТПРАВИТЬ"}
           </motion.button>
         </motion.div>
-      </form>
+      </motion.form>
 
-      <footer className="border-t border-black/10 pt-16">
+      <motion.footer
+        className="border-t border-black/10 pt-16"
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
+      >
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 md:flex-row">
           <div>
-            <p className="text-2xl font-bold tracking-tight text-black">AQUM</p>
-            <p className="mt-1 font-mono text-xs text-text-secondary">
+            <p className="text-3xl font-bold tracking-tight text-black">AQUM</p>
+            <p className="mt-1 font-mono text-sm text-text-secondary">
               © 2026 · Студия веб-разработки
             </p>
           </div>
 
-          <div className="flex gap-6">
-            {socials.map((s) => (
-              <a
+          <motion.div
+            className="flex gap-6"
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+          >
+            {socials.map((s, i) => (
+              <motion.a
                 key={s.name}
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor-hover
+                variants={alternateSlide(i)}
+                whileHover={{ y: -6, scale: 1.15, rotate: 8 }}
                 className="cursor-hover text-black transition-colors hover:text-accent"
                 aria-label={s.name}
               >
                 {s.icon}
-              </a>
+              </motion.a>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </footer>
+      </motion.footer>
     </section>
   );
 }
